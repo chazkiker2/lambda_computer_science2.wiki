@@ -131,6 +131,7 @@ While computers are physically incapable of generating random numbers, they are 
 
 The `random.random()` function returns a random value between 0 and 1. Now, let's see what happens when we pass in a seed.
 
+```python
 >>> random.seed(123)
 >>> random.random()
 0.052363598850944326
@@ -142,8 +143,11 @@ The `random.random()` function returns a random value between 0 and 1. Now, let'
 0.10770023493843905
 >>> random.random()
 0.9011988779516946
+```
+
 Nothing out of the ordinary. Now, let's reset the seed and try again:
 
+```python
 >>> random.seed(100 + 20 + 3)
 >>> random.random()
 0.052363598850944326
@@ -155,4 +159,6 @@ Nothing out of the ordinary. Now, let's reset the seed and try again:
 0.10770023493843905
 >>> random.random()
 0.9011988779516946
-As you can see, we get the exact same values! This is useful if you want to get a predictable chain of "random" numbers, like if you wanted to recreate a particular Minecraft map (Links to an external site.). With pseudorandom number generators, an entire world can be contained in one simple integer.
+```
+
+As you can see, we get the exact same values! This is useful if you want to get a predictable chain of "random" numbers, like if you wanted to recreate a particular [Minecraft map](https://www.pcgamesn.com/minecraft/30-best-minecraft-seeds). With pseudorandom number generators, an entire world can be contained in one simple integer.
