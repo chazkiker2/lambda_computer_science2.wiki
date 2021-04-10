@@ -29,6 +29,9 @@
         - [What is `0x2F` in binary?](#what-is-0x2f-in-binary)
       - [Additional Resources](#additional-resources)
       - [Cheat-Sheet](#cheat-sheet)
+        - [Convert 0b11011 to decimal](#convert-0b11011-to-decimal)
+        - [What is `0b11100111` in hex?](#what-is-0b11100111-in-hex)
+        - [What is 27 in binary](#what-is-27-in-binary)
   - [Module 02 — Bitwise Operations](#module-02--bitwise-operations)
   - [Module 03 — The System Stack](#module-03--the-system-stack)
   - [Module 04 — Subroutines and CALL:RET](#module-04--subroutines-and-callret)
@@ -428,7 +431,7 @@ Converting hex to binary is the same in reverse. 4 bits per hex digit.
 <dt>Hexadecimal to Decimal</dt>
 <dd>0x2f => 0x20 + 0xF => 32 + 15 => 47</dd>
 <dt>Hexadecimal to Binary</dt>
-<dd>`0x2f` => `0x20 + 0xF` => `32 + 15` => `47` => `0b101111` => `0010 1111` </dd>
+<dd>0x2f => 0x20 + 0xF => 32 + 15 => 47 => 0b101111 => 0010 1111</dd>
 </dl>
 
 #### Additional Resources
@@ -460,6 +463,23 @@ First 16 Powers of Two
 2^15 = 32768 
 2^16 = 65536
 ```
+
+##### Convert 0b11011 to decimal
+
+`0b11011` => `16 + 8 + _ + 2 + 1` => `27`
+
+##### What is `0b11100111` in hex?
+
+1. `0b11100111`
+1. `1110 0111`
+1. `(8 + 4 + 2 + _) + (_ + 4 + 2 + 1)`
+1. `14 + 7`
+1. `0xE + 0x7`
+1. `0xE7`
+
+##### What is 27 in binary
+
+`27` => `16 + 8 + _ + 2 + 1` => `0b11011`
 
 ---
 
