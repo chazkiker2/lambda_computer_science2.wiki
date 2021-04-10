@@ -71,23 +71,25 @@ Each time the clock cycles, the CPU does a bit more work.
 
 Some instructions take one clock cycle to complete, but others might take several.
 
-System bus: A collection of wires on the motherboard between the CPU, memory, and peripherals.
+- System bus: A collection of wires on the motherboard between the CPU, memory, and peripherals.
 
-The memory bus connects the CPU to RAM.
-The I/O bus connects the CPU to peripherals.
-The control bus allows the CPU to precisely say what it wants to do on the bus, e.g., read or write a word or byte.
-Concurrency and Parallelism: The CPU can do multiple things at once through a variety of mechanisms, including having multiple cores, or other features such as pipelining or hyperthreading (both out of scope for us.)
+  - The memory bus connects the CPU to RAM.
+  - The I/O bus connects the CPU to peripherals.
+  - The control bus allows the CPU to precisely say what it wants to do on the bus, e.g., read or write a word or byte.
+
+- **Concurrency** and **Parallelism**: The CPU can do multiple things at once through a variety of mechanisms, including having multiple cores, or other features such as pipelining or hyperthreading (both out of scope for us.)
 
 Additionally, by using interrupts, a single CPU can execute one program for a while (like 50 ms), and then switch to running another program for a while. While not true parallelism, this is how modern operating systems appear to do so much at once.
 
-Challenge
-How long does it take the number of transistors on a CPU to double? What is the common name for this rule of thumb?
-Why are registers necessary? Why not just use RAM?
-Why is cache useful?
-What is a CPU word?
-What is the system bus and how wide is it?
-Describe the pins that are on a CPU chip
-What is a CPU instruction?
+#### Challenge
+
+- How long does it take the number of transistors on a CPU to double? What is the common name for this rule of thumb?
+- Why are registers necessary? Why not just use RAM?
+- Why is cache useful?
+- What is a CPU word?
+- What is the system bus and how wide is it?
+- Describe the pins that are on a CPU chip
+- What is a CPU instruction?
 
 ---
 
