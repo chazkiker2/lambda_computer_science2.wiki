@@ -25,7 +25,10 @@
         - [Hexadecimal](#hexadecimal)
         - [Converting Binary to Hex](#converting-binary-to-hex)
       - [Challenge](#challenge-1)
+        - [Count to `0x20` in hex](#count-to-0x20-in-hex)
+        - [What is `0x2F` in binary?](#what-is-0x2f-in-binary)
       - [Additional Resources](#additional-resources)
+      - [Cheat-Sheet](#cheat-sheet)
   - [Module 02 — Bitwise Operations](#module-02--bitwise-operations)
   - [Module 03 — The System Stack](#module-03--the-system-stack)
   - [Module 04 — Subroutines and CALL:RET](#module-04--subroutines-and-callret)
@@ -386,9 +389,77 @@ Converting hex to binary is the same in reverse. 4 bits per hex digit.
 - What is 27 in binary?
 - Write a program that outputs a value in binary. Hint: >> and &
 
+##### Count to `0x20` in hex
+
+| Decimal | Binary    | 4-Bit Binary | Hexadecimal |
+| :------ | :-------- | :----------- | :---------- |
+| `0`     | `0b0000`  | `0000`       | `0x0`       |
+| `1`     | `0b0001`  | `0001`       | `0x1`       |
+| `2`     | `0b0010`  | `0010`       | `0x2`       |
+| `3`     | `0b0011`  | `0011`       | `0x3`       |
+| `4`     | `0b0100`  | `0100`       | `0x4`       |
+| `5`     | `0b0101`  | `0101`       | `0x5`       |
+| `6`     | `0b0110`  | `0110`       | `0x6`       |
+| `7`     | `0b0111`  | `0111`       | `0x7`       |
+| `8`     | `0b1000`  | `1000`       | `0x8`       |
+| `9`     | `0b1001`  | `1001`       | `0x9`       |
+| `10`    | `0b1010`  | `1010`       | `0xA`       |
+| `11`    | `0b1011`  | `1011`       | `0xB`       |
+| `12`    | `0b1100`  | `1100`       | `0xC`       |
+| `13`    | `0b1101`  | `1101`       | `0xD`       |
+| `14`    | `0b1110`  | `1110`       | `0xE`       |
+| `15`    | `0b1111`  | `1111`       | `0xF`       |
+| `16`    | `0b10000` | `0001 0000`  | `0x10`      |
+| `17`    | `0b10001` | `0001 0001`  | `0x11`      |
+| `18`    | `0b10010` | `0001 0010`  | `0x12`      |
+| `19`    | `0b10011` | `0001 0011`  | `0x13`      |
+| `20`    | `0b10100` | `0001 0100`  | `0x14`      |
+| `21`    | `0b10101` | `0001 0101`  | `0x15`      |
+| `22`    | `0b10110` | `0001 0110`  | `0x16`      |
+| `23`    | `0b10111` | `0001 0111`  | `0x17`      |
+| `24`    | `0b11000` | `0001 1000`  | `0x18`      |
+| `25`    | `0b11001` | `0001 1001`  | `0x19`      |
+| `26`    | `0b11010` | `0001 1010`  | `0x1A`      |
+| `27`    | `0b11011` | `0001 1011`  | `0x1B`      |
+
+##### What is `0x2F` in binary?
+
+<dl>
+<dt>Hexadecimal to Decimal</dt>
+<dd>0x2f => 0x20 + 0xF => 32 + 15 => 47</dd>
+<dt>Hexadecimal to Binary</dt>
+<dd>`0x2f` => `0x20 + 0xF` => `32 + 15` => `47` => `0b101111` => `0010 1111` </dd>
+</dl>
+
 #### Additional Resources
 
 - [Ars Technica: Gangnam Style overflows INT_MAX, forces YouTube to go 64-bit](https://arstechnica.com/information-technology/2014/12/gangnam-style-overflows-int_max-forces-youtube-to-go-64-bit/)
+
+#### Cheat-Sheet
+
+Powers of Two
+
+```text
+First 16 Powers of Two
+
+2^0  = 1
+2^1  = 2
+2^2  = 4
+2^3  = 8
+2^4  = 16
+2^5  = 32
+2^6  = 64
+2^7  = 128
+2^8  = 256
+2^9  = 512
+2^10 = 1024
+2^11 = 2048 
+2^12 = 4096 
+2^13 = 8192 
+2^14 = 16384 
+2^15 = 32768 
+2^16 = 65536
+```
 
 ---
 
