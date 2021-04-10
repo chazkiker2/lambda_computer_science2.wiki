@@ -33,6 +33,13 @@
         - [What is `0b11100111` in hex?](#what-is-0b11100111-in-hex)
         - [What is 27 in binary](#what-is-27-in-binary)
   - [Module 02 — Bitwise Operations](#module-02--bitwise-operations)
+    - [Objective 01 - Perform basic bitwise operations](#objective-01---perform-basic-bitwise-operations)
+      - [Overview](#overview-3)
+      - [Follow Along](#follow-along-2)
+      - [Challenge](#challenge-2)
+        - [What is the result of `11011111 NOR 00010111`?](#what-is-the-result-of-11011111-nor-00010111)
+        - [What is the result of `10101010 XOR 11110000`?](#what-is-the-result-of-10101010-xor-11110000)
+        - [What is the result of `11011 AND 101`?](#what-is-the-result-of-11011-and-101)
   - [Module 03 — The System Stack](#module-03--the-system-stack)
   - [Module 04 — Subroutines and CALL:RET](#module-04--subroutines-and-callret)
 
@@ -484,6 +491,100 @@ First 16 Powers of Two
 ---
 
 ## Module 02 — Bitwise Operations
+
+### Objective 01 - Perform basic bitwise operations
+
+#### Overview
+
+The boolean operations you already know from using `if` and `while` can be applied to individual bits at a low level using what are called *bitwise* operations.
+
+This is useful for masking out portions of a number, or for sometimes doing math in a faster way than you might be able to with other non-bitwise operators.
+
+The instructor will build a truth table for the various bitwise operations and how they work with single bit numbers.
+
+Starting with the familiar AND, OR, and NOT, we'll progress on to the less familiar XOR, NOR, and NAND.
+
+#### Follow Along
+
+The basic boolean operations are often demonstrated with truth tables. A truth
+table shows, for a variety of input, what the output of a certain booleans
+operation or gate will be.
+
+For example, the *NOT* gate (also called an *inverter*), has a single input and
+a single output. If that input is 1 (or TRUE), then the output is 0 (FALSE).
+
+Here is the truth table for NOT (remember that 0 is FALSE and 1 is TRUE):
+
+| A   | NOT A |
+| --- | ----- |
+| 0   | 1     |
+| 1   | 0     |
+
+> Quick note: ***XOR*** is ***exclusive OR***; its result is true if ***only one*** of its
+> inputs is true.
+>
+> ***NAND*** is "not and"; it's an ***AND*** gate with a ***NOT*** gate on
+> the output. ***NOR*** is similar, except for ***OR***.
+
+The output is the rightmost columns. The other columns on the left are inputs.
+You can clearly see that if `A` is `0`, `NOT A` is `1`.
+
+The truth table for other operations are similar, but have two inputs:
+
+| A   | B   | A AND B | A OR B | A XOR B | A NOR B | A NAND B |
+| --- | --- | ------- | ------ | ------- | ------- | -------- |
+| 0   | 0   | 0       | 0      | 0       | 1       | 1        |
+| 0   | 1   | 0       | 1      | 1       | 0       | 1        |
+| 1   | 0   | 0       | 1      | 1       | 0       | 1        |
+| 1   | 1   | 1       | 1      | 0       | 0       | 0        |
+
+When you are performing a boolean operation on a multi-bit number, each pair of
+bits is considered in isolation. In the following example, we perform a
+bitwise-AND on two bytes. We consider the top bit and bottom bit of each
+position to determine the result:
+
+```text
+    1 1 0 1 0 1 1 0
+AND 1 1 1 1 0 0 0 0
+-------------------
+    1 1 0 1 0 0 0 0
+```
+
+#### Challenge
+
+- How would you perform an NOR operation between two numbers `x` and `y` if you didn't have an NOR operator? How could you use the other bitwise operators to the same effect?
+- How would you perform an XOR operation between two numbers `x` and `y` if you didn't have an XOR operator? How could you use the other bitwise operators to the same effect?
+- What is the result of `11011111 NOR 00010111`?
+- What is the result of `10101010 XOR 11110000`?
+- What is the result of `11011 AND 101`?
+
+
+##### What is the result of `11011111 NOR 00010111`?
+
+```text
+     1 1 0 1 1 1 1 1
+NOR  0 0 0 1 0 1 1 1
+-------------------
+     0 0 1 0 0 0 0 0
+```
+
+##### What is the result of `10101010 XOR 11110000`?
+
+```text
+    1 0 1 0 1 0 1 0 
+XOR 1 1 1 1 0 0 0 0
+-------------------
+    0 1 0 1 1 0 1 0
+```
+
+##### What is the result of `11011 AND 101`?
+
+```text
+    1 1 0 1 1
+AND 1 0 1
+-------------------
+    1 0 0 1 1  
+```
 
 ---
 
