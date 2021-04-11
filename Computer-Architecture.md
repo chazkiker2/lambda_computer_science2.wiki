@@ -45,6 +45,10 @@
       - [Overview](#overview-4)
       - [Follow Along](#follow-along-3)
       - [Challenge](#challenge-3)
+    - [Objective 02 - Describe how interrupts work and why they're useful](#objective-02---describe-how-interrupts-work-and-why-theyre-useful)
+      - [Overview](#overview-5)
+      - [Follow Along](#follow-along-4)
+      - [Challenge](#challenge-4)
   - [Module 04 — Subroutines and CALL:RET](#module-04--subroutines-and-callret)
 
 ## Overview
@@ -613,28 +617,70 @@ Common uses are:
 
 The minimalist stack consists of just a few things:
 
-- An array for storing values (a chunk of `RAM`).
-- A pointer to the top element of the stack (known as the stack pointer or commonly `SP`)
+- An array for storing values (a chunk of RAM).
+- A pointer to the top element of the stack (known as the *stack pointer* or commonly `SP`)
 - `PUSH` and `POP` instructions.
 - Usually there's no specific instruction for peeking at the value at the top of the stack. A standard memory access instruction such as `LD` is used for that purpose, if necessary.
 - In many architectures, the stack begins at a high address in `RAM` and grows downward. That is, the `SP` is decremented when additional items are pushed on the stack. If it helps, imagine that gravity is reversed and your stack is growing down from the ceiling as you push onto it.
 
-To PUSH a value in a register onto the stack:
+To `PUSH` a value in a register onto the stack:
 
 - Decrement `SP`.
 - Store the value in the register into `RAM` at the address stored in `SP`.
 
-To POP a value from the stack into a register:
+To `POP` a value from the stack into a register:
 
-- Retrieve the value from RAM at the address stored in SP, and store that value in the register.
-- Increment SP.
+- Retrieve the value from RAM at the address stored in `SP`, and store that value in the register.
+- Increment `SP`.
 
 #### Challenge
 
-- What happens if you PUSH too many items on the stack?
-- What happens if you POP from an empty stack?
+- What happens if you `PUSH` too many items on the stack?
+- What happens if you `POP` from an empty stack?
 - How can you detect if the stack is empty?
 - What information must be saved on the stack when the CPU is servicing an interrupt? Why?
+
+### Objective 02 - Describe how interrupts work and why they're useful
+
+#### Overview
+
+Normally the CPU is busy processing instructions, getting some tough, serious work done. But from time to time, a *peripheral* (a device attached to the motherboard that's not part of the CPU) gets some work done and has to notify the CPU that the work is complete.
+
+It does this through a mechanism called an *interrupt*. When the CPU needs to be notified, the peripheral raises a signal that the CPU detects. The CPU then stops its regular processing, and redirects to another program elsewhere in memory to *handle* (or *service*) the interrupt.
+
+Interrupts prevent the CPU from needing to continuously *poll* all the peripherals, freeing it up for computation.
+
+When the interrupt comes in, the CPU saves all its work on the stack so that it can continue processing where it left off after the interrupt handler has completed.
+
+We'll examine some common peripherals and show how they work with the CPU.
+
+#### Follow Along
+
+*Note that this is a simplified view, but a good start on the basics.*
+
+When a peripheral needs attention from the CPU because it has completed a task, it gets the CPU's attention through an *interrupt*.
+
+Before executing its regularly-scheduled instruction, the CPU checks to see if any interrupts have occurred.
+
+If any have, the CPU saves all its work (i.e. pushes all the registers and flags and program counter, and anything else it was working on onto the stack) and then begins executing the *interrupt handler* code which is located somewhere else in memory.
+
+The job of the interrupt handler is to do whatever needs doing with the data that's arrived from the peripheral. Sometimes it's adding a keystroke to a buffer. Sometimes it's telling the operating system that a block of data from the disk is ready to hand over to a program.
+
+Once the interrupt handler is complete, we say the interrupt has been *serviced*. Then all the registers and flags are popped off the stack and the CPU resumes execution where it left off, as if nothing happened.
+
+If a peripheral is low-bandwidth, i.e. it doesn't need to transfer more than a few bytes of data (keyboards, mice, etc.), a common pattern is:
+
+- CPU receives the interrupt
+- CPU looks into RAM (in the case of *memory-mapped peripherals*) to get the value from the peripheral.
+  - Some CPUs use a concept called *I/O ports* to gets the bytes from the peripheral instead.
+
+For devices that need to send more than a few bytes of data to the CPU (disks, SSDs, etc.), they use interrupts in conjunction with something called *Direct Memory Access* (DMA) to communicate with the CPU.
+
+#### Challenge
+
+- Describe how a program would get input from a keyboard if interrupts did not exist.
+- Same question, except using interrupts.
+- How often would an external temperature sensor want to interrupt the CPU with new information? Why not more or less frequently?
 
 ---
 
