@@ -41,6 +41,10 @@
         - [What is the result of `10101010 XOR 11110000`?](#what-is-the-result-of-10101010-xor-11110000)
         - [What is the result of `11011 AND 101`?](#what-is-the-result-of-11011-and-101)
   - [Module 03 — The System Stack](#module-03--the-system-stack)
+    - [Objective 01 - Describe the CPU stack and how it's useful](#objective-01---describe-the-cpu-stack-and-how-its-useful)
+      - [Overview](#overview-4)
+      - [Follow Along](#follow-along-3)
+      - [Challenge](#challenge-3)
   - [Module 04 — Subroutines and CALL:RET](#module-04--subroutines-and-callret)
 
 ## Overview
@@ -558,7 +562,6 @@ AND 1 1 1 1 0 0 0 0
 - What is the result of `10101010 XOR 11110000`?
 - What is the result of `11011 AND 101`?
 
-
 ##### What is the result of `11011111 NOR 00010111`?
 
 ```text
@@ -589,6 +592,49 @@ AND 1 0 1
 ---
 
 ## Module 03 — The System Stack
+
+### Objective 01 - Describe the CPU stack and how it's useful
+
+#### Overview
+
+Most CPUs have a built-in stack that's useful for keeping temporary data, making subroutine calls, and handling interrupts. We'll learn how the stack operates.
+
+Since the number of registers is limited on a CPU, the stack is a useful place to store data temporarily. We'll examine a sample scenario where this is the case.
+
+#### Follow Along
+
+The stack is a data structure so useful that CPU designers typically include it in their instruction sets.
+
+Common uses are:
+
+- Temporarily storing values if you need to free registers for other uses.
+- Saving registers so they can be restored after a function call or interrupt handler.
+- Allocating space for local variables in a subroutine call.
+
+The minimalist stack consists of just a few things:
+
+- An array for storing values (a chunk of `RAM`).
+- A pointer to the top element of the stack (known as the stack pointer or commonly `SP`)
+- `PUSH` and `POP` instructions.
+- Usually there's no specific instruction for peeking at the value at the top of the stack. A standard memory access instruction such as `LD` is used for that purpose, if necessary.
+- In many architectures, the stack begins at a high address in `RAM` and grows downward. That is, the `SP` is decremented when additional items are pushed on the stack. If it helps, imagine that gravity is reversed and your stack is growing down from the ceiling as you push onto it.
+
+To PUSH a value in a register onto the stack:
+
+- Decrement `SP`.
+- Store the value in the register into `RAM` at the address stored in `SP`.
+
+To POP a value from the stack into a register:
+
+- Retrieve the value from RAM at the address stored in SP, and store that value in the register.
+- Increment SP.
+
+#### Challenge
+
+- What happens if you PUSH too many items on the stack?
+- What happens if you POP from an empty stack?
+- How can you detect if the stack is empty?
+- What information must be saved on the stack when the CPU is servicing an interrupt? Why?
 
 ---
 
